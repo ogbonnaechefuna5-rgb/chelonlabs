@@ -12,7 +12,7 @@ If your product moves money in Nigeria, one of your providers will go down this 
 
 When your whole product depends on one provider, their bad afternoon becomes yours.
 
-I've integrated six financial providers into a production platform processing over ₦106M a month. The lesson I took from it is simple: **design for provider failure from day one**, because it's far cheaper than adding it after an incident.
+I've integrated seven financial providers into a production payments platform. The lesson I took from it is simple: **design for provider failure from day one**, because it's far cheaper than adding it after an incident.
 
 ## The single-provider trap
 
