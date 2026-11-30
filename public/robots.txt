@@ -1,8 +1,9 @@
 # Robots.txt for Chelon Labs
-# https://chelonlabs.com
+# https://www.chelonlabs.com
 
 User-agent: *
 Allow: /
+Disallow: /api/
 
 # Sitemap
-Sitemap: https://chelonlabs.com/sitemap-index.xml
+Sitemap: https://www.chelonlabs.com/sitemap-index.xml

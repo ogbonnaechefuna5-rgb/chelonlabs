@@ -2,13 +2,58 @@
 interface Props {
   title: string;
   description?: string;
+  /** "article" for blog posts, "website" everywhere else */
+  ogType?: 'website' | 'article';
+  /** Keep this page out of search results (still crawlable) */
+  noindex?: boolean;
+  publishedTime?: Date;
 }
 
-const { title, description = "Backend engineering for Nigerian and African fintechs. Payment provider integrations, transaction reliability, cloud infrastructure, and backend modernization." } = Astro.props;
+const {
+  title,
+  description = "Backend engineering for growing products. Payment systems, API integrations, cloud infrastructure, and backend modernization, with deep fintech experience.",
+  ogType = 'website',
+  noindex = false,
+  publishedTime,
+} = Astro.props;
 
-const siteUrl = "https://chelonlabs.com";
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const siteUrl = Astro.site?.origin ?? "https://www.chelonlabs.com";
+// Normalise: no trailing slash, except for the home page
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const canonicalUrl = new URL(path, siteUrl).href;
 const ogImage = `${siteUrl}/og-image.png`;
+const linkedinUrl = "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${siteUrl}/#organization`,
+  "name": "Chelon Labs",
+  "description": "Backend engineering for growing products: payments, API integrations, and cloud infrastructure",
+  "url": siteUrl,
+  "logo": `${siteUrl}/logo.png`,
+  "image": ogImage,
+  "email": "hello@chelonlabs.com",
+  "founder": {
+    "@type": "Person",
+    "@id": `${siteUrl}/#founder`,
+    "name": "Ogbonna Emmanuel Echefunachukwu",
+    "jobTitle": "Founder & Backend Engineer",
+    "image": `${siteUrl}/founder.webp`,
+    "url": linkedinUrl,
+    "sameAs": [linkedinUrl]
+  },
+  "address": { "@type": "PostalAddress", "addressCountry": "NG" },
+  "serviceType": ["Backend Development", "API Integration", "Payment Systems", "Cloud Infrastructure", "DevOps", "Fintech Development"],
+  "areaServed": "Worldwide",
+  "sameAs": [linkedinUrl],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "hello@chelonlabs.com",
+    "url": `${siteUrl}/#contact`
+  }
+};
 ---
 
 <!doctype html>
@@ -17,7 +62,7 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <link rel="canonical" href={canonicalUrl} />
     
     <!-- Open Graph -->
@@ -27,7 +72,8 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Chelon Labs — Backend engineering for products that can't afford downtime" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Chelon Labs" />
     <meta property="og:locale" content="en_US" />
@@ -38,43 +84,24 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     
-    <link rel="icon" type="image/webp" href="/Chelon-icon.webp" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0a0a0f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
     
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Chelon Labs",
-      "description": "Backend engineering for Nigerian and African fintechs",
-      "url": "https://chelonlabs.com",
-      "logo": "https://chelonlabs.com/Chelon-logo.webp",
-      "founder": {
-        "@type": "Person",
-        "name": "Ogbonna Emmanuel Echefunachukwu",
-        "image": "https://chelonlabs.com/founder.webp",
-        "url": "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/"
-      },
-      "serviceType": ["Backend Development", "Fintech Development", "API Integration", "Cloud Infrastructure", "Payment Systems"],
-      "areaServed": [{ "@type": "Country", "name": "Nigeria" }, { "@type": "Place", "name": "Africa" }],
-      "sameAs": [
-        "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "url": "https://chelonlabs.com/#contact"
-      }
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <slot name="head" />
   </head>
   <body>
     <header class="header">
       <nav class="nav container">
         <a href="/" class="logo">
-          <img src="/Chelon-logo.webp" alt="Chelon Labs" class="logo-img" />
+          <img src="/logo.webp" alt="Chelon Labs" class="logo-img" width="54" height="36" />
         </a>
         <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
           <span class="hamburger-line"></span>
@@ -129,9 +156,9 @@ const ogImage = `${siteUrl}/og-image.png`;
       <div class="container">
         <div class="footer-content">
           <div class="footer-brand">
-            <img src="/Chelon-logo.webp" alt="Chelon Labs" class="footer-logo" />
+            <img src="/logo.webp" alt="Chelon Labs" class="footer-logo" width="90" height="60" loading="lazy" />
           </div>
-          <p class="footer-tagline">Backend engineering for companies that can't afford downtime.</p>
+          <p class="footer-tagline">Backend engineering for products that can't afford downtime.</p>
           <p class="footer-subtagline">Payments · APIs · Integrations · Infrastructure</p>
           <div class="footer-cta">
             <a href="/#contact" class="footer-cta-link">Talk to an engineer →</a>
