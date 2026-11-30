@@ -6,7 +6,6 @@ author: "Chelon Labs"
 category: "custom-software"
 tags: ["Custom Software", "Hiring", "Business Planning"]
 featured: true
-hidden: true
 ---
 
 Choosing the wrong development partner is expensive. Projects fail, budgets explode, and you're left with software that doesn't work — or worse, no software at all.

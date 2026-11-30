@@ -6,7 +6,6 @@ author: "Chelon Labs"
 category: "ai-automation"
 tags: ["AI", "Automation", "Productivity", "Operations"]
 featured: true
-hidden: true
 ---
 
 Forget the hype about AI replacing everyone's jobs. The real opportunity for most businesses is simpler: using AI to eliminate the repetitive tasks that drain your team's time.

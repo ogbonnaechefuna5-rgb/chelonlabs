@@ -1,15 +1,54 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 
+interface RelatedPost {
+  id: string;
+  title: string;
+  description: string;
+}
+
 interface Props {
   title: string;
   description: string;
   publishDate: Date;
   author: string;
   tags: string[];
+  hidden?: boolean;
+  related?: RelatedPost[];
 }
 
-const { title, description, publishDate, author, tags } = Astro.props;
+const { title, description, publishDate, author, tags, hidden = false, related = [] } = Astro.props;
+
+const siteUrl = Astro.site?.origin ?? "https://www.chelonlabs.com";
+const pageUrl = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, ''), siteUrl).href;
+const isPerson = author !== 'Chelon Labs';
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": publishDate.toISOString(),
+  "dateModified": publishDate.toISOString(),
+  "image": `${siteUrl}/og-image.png`,
+  "url": pageUrl,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
+  "keywords": tags.join(", "),
+  "author": isPerson
+    ? { "@type": "Person", "@id": `${siteUrl}/#founder`, "name": author, "url": "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/" }
+    : { "@type": "Organization", "@id": `${siteUrl}/#organization`, "name": "Chelon Labs" },
+  "publisher": { "@type": "Organization", "@id": `${siteUrl}/#organization`, "name": "Chelon Labs", "logo": { "@type": "ImageObject", "url": `${siteUrl}/logo.png` } },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${siteUrl}/blog` },
+    { "@type": "ListItem", "position": 3, "name": title, "item": pageUrl },
+  ],
+};
 
 const formattedDate = publishDate.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -18,7 +57,11 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
 });
 ---
 
-<BaseLayout title={`${title} | Chelon Labs Blog`} description={description}>
+<BaseLayout title={`${title} | Chelon Labs`} description={description} ogType="article" noindex={hidden} publishedTime={publishDate}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
   <article class="blog-post">
     <div class="container">
       <header class="post-header">
@@ -46,9 +89,23 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
       <footer class="post-footer">
         <div class="cta-box">
           <h3>Dealing with this in your product?</h3>
-          <p>I help Nigerian and African fintechs build reliable payment systems, integrations, and backend infrastructure.</p>
+          <p>I help growing companies build reliable backends, payment systems, integrations, and cloud infrastructure.</p>
           <a href="https://cal.com/ogbonna-echefuna-fhjcpc/15min" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-track="book_call_click" data-location="blog">Book a 15-min call</a>
         </div>
+
+        {related.length > 0 && (
+          <nav class="related" aria-label="Related articles">
+            <h3>Keep reading</h3>
+            <div class="related-grid">
+              {related.map((post) => (
+                <a href={`/blog/${post.id}`} class="related-card">
+                  <span class="related-title">{post.title}</span>
+                  <span class="related-desc">{post.description}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </footer>
     </div>
   </article>
@@ -260,6 +317,61 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
   .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+  }
+
+  .related {
+    margin-top: 3rem;
+  }
+
+  .related h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: var(--color-bg-card);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .related-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+  }
+
+  .related-title {
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.4;
+  }
+
+  .related-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 768px) {

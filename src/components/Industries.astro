@@ -1,38 +1,40 @@
 ---
 const industries = [
   {
-    name: "Fintech & Financial Services",
-    description: "Payment systems, banking integrations, lending platforms, and regulatory compliance.",
-    icon: "bank"
-  },
-  {
-    name: "Healthcare & HealthTech",
-    description: "Patient management, clinic systems, medical records, and compliance-ready solutions.",
-    icon: "health"
-  },
-  {
-    name: "Logistics & Supply Chain",
-    description: "Warehouse management, fleet tracking, inventory systems, and delivery optimization.",
-    icon: "truck"
-  },
-  {
-    name: "Education & EdTech",
-    description: "Learning management, school administration, and student information systems.",
-    icon: "education"
+    name: "Fintech & Payments",
+    description: "Payment provider integrations, wallets, transfers, reconciliation, and merchant platforms.",
+    icon: "bank",
+    highlight: "Deepest experience",
   },
   {
     name: "SaaS & Startups",
-    description: "MVP development, scalable architecture, and product engineering for growth.",
-    icon: "rocket"
+    description: "MVP backends, multi-tenant architecture, billing, and scaling past the first version.",
+    icon: "rocket",
   },
   {
-    name: "Professional Services",
-    description: "HR systems, payroll, document management, and workflow automation.",
-    icon: "briefcase"
-  }
+    name: "Education & EdTech",
+    description: "Learning platforms, AI integrations, content systems, and user progress tracking.",
+    icon: "education",
+  },
+  {
+    name: "Logistics & Supply Chain",
+    description: "Order and inventory systems, tracking APIs, and integrations with carriers and partners.",
+    icon: "truck",
+  },
+  {
+    name: "Healthcare & HealthTech",
+    description: "Booking and records systems, secure data handling, and third-party integrations.",
+    icon: "health",
+  },
+  {
+    name: "E-commerce & Marketplaces",
+    description: "Checkout and payments, order processing, vendor payouts, and inventory sync.",
+    icon: "cart",
+  },
 ];
 
 const icons: Record<string, string> = {
+  cart: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>`,
   bank: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="2"></rect><path d="m12 2 10 7H2l10-7Z"></path><path d="M7 21v-6"></path><path d="M12 21v-6"></path><path d="M17 21v-6"></path></svg>`,
   health: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`,
   truck: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"></path><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"></path><circle cx="7.5" cy="17.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>`,
@@ -45,10 +47,11 @@ const icons: Record<string, string> = {
 <section id="industries" class="industries">
   <div class="container">
     <div class="section-header">
-      <span class="section-label">Who We Work With</span>
-      <h2 class="section-title">Industries We Serve</h2>
+      <span class="section-label">Who I Work With</span>
+      <h2 class="section-title">Fintech is my specialty. Not my limit.</h2>
       <p class="section-subtitle">
-        We focus on sectors where technical depth and reliability matter most
+        The backend problems that hurt fintechs — slow APIs, fragile integrations, unreliable
+        infrastructure — show up in every product that scales. I work across industries.
       </p>
     </div>
 
@@ -56,6 +59,7 @@ const icons: Record<string, string> = {
       {industries.map((industry) => (
         <div class="industry-card">
           <div class="industry-icon" set:html={icons[industry.icon]} />
+          {industry.highlight && <span class="industry-highlight">{industry.highlight}</span>}
           <h3 class="industry-name">{industry.name}</h3>
           <p class="industry-description">{industry.description}</p>
         </div>
@@ -118,6 +122,17 @@ const icons: Record<string, string> = {
     padding: 2rem;
     text-align: center;
     transition: all 0.3s ease;
+  }
+
+  .industry-highlight {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-primary-light);
+    background: rgba(99, 102, 241, 0.12);
+    border-radius: 999px;
   }
 
   .industry-card:hover {

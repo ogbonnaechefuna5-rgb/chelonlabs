@@ -21,14 +21,14 @@ const posts = (await getCollection('blog', ({ data }) => !data.hidden)).sort(
 const categories = allCategories.filter((c) => posts.some((p) => p.data.category === c.slug));
 ---
 
-<BaseLayout title="Fintech Engineering Insights | Chelon Labs" description="Practical notes on payment systems, integrations, and backend infrastructure for Nigerian and African fintechs.">
+<BaseLayout title="Backend Engineering Blog | Chelon Labs" description="Practical guides on backend engineering, payment systems, API integrations, cloud infrastructure, and building software that scales.">
   <section class="blog-page">
     <div class="container">
       <header class="page-header">
         <span class="section-label">Insights</span>
         <h1 class="page-title">Blog</h1>
         <p class="page-subtitle">
-          Practical notes on payments, integrations, and backend infrastructure for African fintechs
+          Practical guides on backend engineering, payments, integrations, and infrastructure
         </p>
       </header>
 
