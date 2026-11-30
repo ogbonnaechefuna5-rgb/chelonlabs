@@ -2,6 +2,8 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const categoryEnum = z.enum([
+  'payments',
+  'infrastructure',
   'custom-software',
   'ai-automation',
   'cybersecurity',
@@ -20,6 +22,8 @@ const blog = defineCollection({
     category: categoryEnum,
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    // Hidden posts keep their URL but are left out of listings and category pages.
+    hidden: z.boolean().default(false),
   }),
 });
 

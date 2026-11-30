@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "ai-automation"
 tags: ["Business Automation", "Operations", "ROI"]
 featured: true
+hidden: true
 ---
 
 Every business has them: tasks that employees do manually, repeatedly, every day. Data entry. Report generation. Approval chains over email. Copying information between systems.

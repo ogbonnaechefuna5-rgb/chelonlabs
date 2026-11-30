@@ -1,5 +1,6 @@
 ---
 const engagementTypes = [
+  { value: "audit", label: "Audit — Review my backend or payment flows" },
   { value: "build", label: "Build — New backend system or API" },
   { value: "integrate", label: "Integrate — Payment/third-party connections" },
   { value: "fix", label: "Fix — Performance, tech debt, modernization" },
@@ -16,8 +17,8 @@ const engagementTypes = [
         <span class="section-label">Talk to an Engineer</span>
         <h2 class="section-title">Have a backend problem worth solving?</h2>
         <p class="contact-text">
-          Tell us what's slowing your product down. We'll review the problem 
-          and tell you what we'd recommend — no commitment, no sales pitch.
+          Tell me what's slowing your product down. I'll review the problem
+          and tell you what I'd recommend — no commitment, no sales pitch.
         </p>
         
         <div class="what-happens">
@@ -33,8 +34,8 @@ const engagementTypes = [
             <li>
               <span class="step-number">2</span>
               <div>
-                <strong>We review and respond within 24 hours</strong>
-                <span>Initial thoughts on approach, timeline, and whether we're the right fit</span>
+                <strong>I review and respond within 24 hours</strong>
+                <span>Initial thoughts on approach, timeline, and whether I'm the right fit</span>
               </div>
             </li>
             <li>
@@ -100,7 +101,7 @@ const engagementTypes = [
           </select>
         </div>
         <div class="form-group">
-          <label for="message">Tell us about the problem</label>
+          <label for="message">Tell me about the problem</label>
           <textarea id="message" name="message" rows="5" required placeholder="What's the backend or infrastructure challenge you're facing? Include any relevant context: current stack, scale, timeline, budget range (optional)."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" id="submit-btn">
@@ -108,7 +109,7 @@ const engagementTypes = [
           <span class="btn-loading" style="display: none;">Sending...</span>
         </button>
         <div id="form-status" class="form-status" style="display: none;"></div>
-        <p class="form-note">We respond to every inquiry within 24 hours.</p>
+        <p class="form-note">I respond to every inquiry within 24 hours.</p>
       </form>
 
 <script>
@@ -191,11 +192,11 @@ const engagementTypes = [
           engagement: (formData.get('engagement') as string) || 'unspecified',
         });
         // Show inline message
-        formStatus.textContent = 'Message sent successfully! We\'ll be in touch within 24 hours.';
+        formStatus.textContent = 'Message sent successfully! I\'ll be in touch within 24 hours.';
         formStatus.className = 'form-status success';
         formStatus.style.display = 'block';
         // Show toast notification
-        showToast('Message sent! We\'ll be in touch within 24 hours.', 'success');
+        showToast('Message sent! I\'ll be in touch within 24 hours.', 'success');
         form.reset();
       } else {
         const errorMsg = result.error || 'Something went wrong. Please try again.';

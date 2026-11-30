@@ -3,6 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const categoriesData = {
+  'payments': {
+    name: 'Payments',
+    description: 'Payment provider integrations, transaction reliability, and reconciliation for fintech products.',
+    service: '/#services'
+  },
+  'infrastructure': {
+    name: 'Infrastructure',
+    description: 'Cloud, DevOps, and scaling the backend behind financial products.',
+    service: '/#services'
+  },
   'custom-software': {
     name: 'Custom Software',
     description: 'Insights on building custom business software, internal systems, and digital transformation.',
@@ -24,8 +34,8 @@ const categoriesData = {
     service: '/#services'
   },
   'api-integrations': {
-    name: 'API Integrations',
-    description: 'Connecting systems, third-party integrations, and API development.',
+    name: 'Integrations',
+    description: 'Webhooks, third-party APIs, and the integration patterns that keep fintech products reliable.',
     service: '/#services'
   },
   'website-development': {
@@ -36,7 +46,9 @@ const categoriesData = {
 };
 
 export async function getStaticPaths() {
-  const cats = ['custom-software', 'ai-automation', 'cybersecurity', 'mobile-apps', 'api-integrations', 'website-development'];
+  // Only build pages for categories that have visible posts
+  const visible = await getCollection('blog', ({ data }) => !data.hidden);
+  const cats = [...new Set(visible.map((post) => post.data.category))];
   return cats.map((category) => ({
     params: { category },
   }));
@@ -45,7 +57,7 @@ export async function getStaticPaths() {
 const { category } = Astro.params;
 const categoryInfo = categoriesData[category as keyof typeof categoriesData];
 
-const allPosts = await getCollection('blog');
+const allPosts = await getCollection('blog', ({ data }) => !data.hidden);
 const posts = allPosts
   .filter((post) => post.data.category === category)
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
@@ -89,7 +101,7 @@ const posts = allPosts
 
       <div class="cta-section">
         <h3>Need help with {categoryInfo.name.toLowerCase()}?</h3>
-        <p>Let's discuss how we can help your business.</p>
+        <p>Tell me what you're building and I'll tell you how I'd approach it.</p>
         <a href="/#contact" class="btn btn-primary">Get in Touch</a>
       </div>
     </div>

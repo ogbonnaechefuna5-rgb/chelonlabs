@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "custom-software"
 tags: ["Custom Software", "Project Management", "Business Planning"]
 featured: false
+hidden: true
 ---
 
 The statistics are sobering: studies consistently show that 50-70% of software projects fail to meet their objectives. Some are delivered late. Some go over budget. Some are abandoned entirely. Many are delivered but never actually used.

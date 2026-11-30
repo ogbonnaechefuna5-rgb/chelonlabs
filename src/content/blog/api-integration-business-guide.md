@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "api-integrations"
 tags: ["API Integration", "Business Systems", "Automation"]
 featured: true
+hidden: true
 ---
 
 Your business probably runs on multiple systems that don't talk to each other. Your CRM doesn't know what's in your accounting software. Your e-commerce platform doesn't sync with inventory. Your HR system is an island.

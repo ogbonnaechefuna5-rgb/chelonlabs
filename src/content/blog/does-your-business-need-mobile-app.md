@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "mobile-apps"
 tags: ["Mobile Apps", "Business Strategy", "Digital Transformation"]
 featured: true
+hidden: true
 ---
 
 "We need an app."

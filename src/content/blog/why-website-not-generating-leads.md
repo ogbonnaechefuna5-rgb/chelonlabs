@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "website-development"
 tags: ["Website Development", "Lead Generation", "Marketing"]
 featured: true
+hidden: true
 ---
 
 You have a website. It looks professional. But when you check the numbers, almost no one is contacting you through it.

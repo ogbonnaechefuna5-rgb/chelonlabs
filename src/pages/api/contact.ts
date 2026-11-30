@@ -43,6 +43,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Format the engagement type for display
     const engagementLabels: Record<string, string> = {
+      audit: 'Audit — Review my backend or payment flows',
       build: 'Build — New backend system or API',
       integrate: 'Integrate — Payment/third-party connections',
       fix: 'Fix — Performance, tech debt, modernization',
@@ -204,7 +205,7 @@ Reply directly to this email to respond to ${name}.
     await resend.emails.send({
       from: 'Chelon Labs <contact@mail.chelonlabs.com>',
       to: [email],
-      subject: `We received your message, ${firstName}`,
+      subject: `I received your message, ${firstName}`,
       html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -233,7 +234,7 @@ Reply directly to this email to respond to ${name}.
               <h1 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 700; color: #18181b;">Thanks for reaching out, ${escapeHtml(firstName)}!</h1>
               
               <p style="margin: 0 0 24px 0; font-size: 16px; line-height: 1.6; color: #52525b;">
-                We've received your message and will review it shortly. You can expect to hear back from us within 24 hours.
+                I've received your message and will review it shortly. You can expect to hear back from me within 24 hours.
               </p>
               
               <div style="padding: 20px; background-color: #fafafa; border-radius: 8px; border-left: 4px solid #6366f1; margin-bottom: 24px;">
@@ -263,8 +264,8 @@ Reply directly to this email to respond to ${name}.
                           <span style="display: inline-block; width: 24px; height: 24px; background-color: #eef2ff; border-radius: 50%; text-align: center; line-height: 24px; font-size: 12px; font-weight: 700; color: #4f46e5;">1</span>
                         </td>
                         <td style="padding-left: 12px;">
-                          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #18181b;">We review your requirements</p>
-                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">Our team will analyze your message and prepare initial thoughts</p>
+                          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #18181b;">I review your requirements</p>
+                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">I'll read your message and prepare initial thoughts</p>
                         </td>
                       </tr>
                     </table>
@@ -278,8 +279,8 @@ Reply directly to this email to respond to ${name}.
                           <span style="display: inline-block; width: 24px; height: 24px; background-color: #eef2ff; border-radius: 50%; text-align: center; line-height: 24px; font-size: 12px; font-weight: 700; color: #4f46e5;">2</span>
                         </td>
                         <td style="padding-left: 12px;">
-                          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #18181b;">We'll respond within 24 hours</p>
-                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">With our thoughts on approach, timeline, and whether we're the right fit</p>
+                          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #18181b;">I'll respond within 24 hours</p>
+                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">With my thoughts on approach, timeline, and whether I'm the right fit</p>
                         </td>
                       </tr>
                     </table>
@@ -294,7 +295,7 @@ Reply directly to this email to respond to ${name}.
                         </td>
                         <td style="padding-left: 12px;">
                           <p style="margin: 0; font-size: 15px; font-weight: 600; color: #18181b;">Discovery call (if it makes sense)</p>
-                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">We'll dig into requirements, architecture, and constraints together</p>
+                          <p style="margin: 4px 0 0 0; font-size: 14px; color: #71717a;">We'll dig into your requirements, architecture, and constraints together</p>
                         </td>
                       </tr>
                     </table>
@@ -326,7 +327,7 @@ Reply directly to this email to respond to ${name}.
       text: `
 Thanks for reaching out, ${firstName}!
 
-We've received your message and will review it shortly. You can expect to hear back from us within 24 hours.
+I've received your message and will review it shortly. You can expect to hear back from me within 24 hours.
 
 ---
 
@@ -340,14 +341,14 @@ ${company ? `Company: ${company}` : ''}
 
 What happens next?
 
-1. We review your requirements
-   Our team will analyze your message and prepare initial thoughts
+1. I review your requirements
+   I'll read your message and prepare initial thoughts
 
-2. We'll respond within 24 hours
-   With our thoughts on approach, timeline, and whether we're the right fit
+2. I'll respond within 24 hours
+   With my thoughts on approach, timeline, and whether I'm the right fit
 
 3. Discovery call (if it makes sense)
-   We'll dig into requirements, architecture, and constraints together
+   We'll dig into your requirements, architecture, and constraints together
 
 ---
 
