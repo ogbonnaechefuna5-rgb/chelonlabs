@@ -15,6 +15,15 @@ export const POST: APIRoute = async ({ request }) => {
     const engagement = formData.get('engagement')?.toString() || '';
     const message = formData.get('message')?.toString() || '';
 
+    // Honeypot: real users never see this field. Bots that fill it get a
+    // fake success so they don't retry, and no email is sent.
+    if (formData.get('website')?.toString()) {
+      return new Response(
+        JSON.stringify({ success: true }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
     // Validate required fields
     if (!name || !email || !message) {
       return new Response(

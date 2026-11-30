@@ -24,6 +24,9 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chelon Labs — Backend engineering for products that can't afford downtime" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Chelon Labs" />
@@ -52,6 +55,7 @@ const ogImage = `${siteUrl}/og-image.png`;
       "founder": {
         "@type": "Person",
         "name": "Ogbonna Emmanuel Echefunachukwu",
+        "image": "https://chelonlabs.com/founder.webp",
         "url": "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/"
       },
       "serviceType": ["Backend Development", "Fintech Development", "API Integration", "Cloud Infrastructure", "Payment Systems"],
@@ -88,6 +92,16 @@ const ogImage = `${siteUrl}/og-image.png`;
     </header>
 
     <script>
+      import { track } from '@vercel/analytics';
+
+      // Track clicks on any element marked with data-track="event_name"
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (el?.dataset.track) {
+          track(el.dataset.track, { location: el.dataset.location || 'unknown' });
+        }
+      });
+
       const menuBtn = document.querySelector('.mobile-menu-btn');
       const navLinks = document.querySelector('.nav-links');
       

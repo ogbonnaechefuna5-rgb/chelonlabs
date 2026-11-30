@@ -30,9 +30,7 @@ const linkedinUrl = "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a10023
         
         <div class="founder-intro">
           <div class="founder-photo">
-            <div class="photo-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
+            <img src="/founder.webp" alt="Ogbonna Emmanuel Echefunachukwu, founder of Chelon Labs" class="founder-img" width="120" height="120" loading="lazy" />
           </div>
           <div class="founder-details">
             <h3 class="founder-name">Ogbonna Emmanuel Echefunachukwu</h3>
@@ -184,16 +182,13 @@ const linkedinUrl = "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a10023
     flex-shrink: 0;
   }
 
-  .photo-placeholder {
-    width: 80px;
-    height: 80px;
+  .founder-img {
+    display: block;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
-    border: 2px solid rgba(99, 102, 241, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-primary);
+    object-fit: cover;
+    border: 2px solid rgba(99, 102, 241, 0.4);
   }
 
   .founder-details {

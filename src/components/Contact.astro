@@ -47,6 +47,16 @@ const engagementTypes = [
           </ul>
         </div>
 
+        <a href="https://cal.com/ogbonna-echefuna-fhjcpc/15min" target="_blank" rel="noopener noreferrer" class="book-card" data-track="book_call_click" data-location="contact">
+          <span class="method-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span class="book-text">
+            <strong>Skip the form — book a 15-min call</strong>
+            <span>Pick a time that works for you. Free, no obligation.</span>
+          </span>
+          <span class="book-arrow" aria-hidden="true">→</span>
+        </a>
         <div class="contact-methods">
           <p class="methods-label">Prefer email?</p>
           <a href="mailto:hello@chelonlabs.com" class="contact-method">
@@ -71,6 +81,10 @@ const engagementTypes = [
             <label for="company">Company</label>
             <input type="text" id="company" name="company" placeholder="Your company" />
           </div>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
         <div class="form-group">
           <label for="email">Email</label>
@@ -98,6 +112,8 @@ const engagementTypes = [
       </form>
 
 <script>
+  import { track } from '@vercel/analytics';
+
   // Toast notification system
   function showToast(message: string, type: 'success' | 'error') {
     // Remove existing toast if any
@@ -171,6 +187,9 @@ const engagementTypes = [
       const result = await response.json();
 
       if (response.ok) {
+        track('contact_form_submit', {
+          engagement: (formData.get('engagement') as string) || 'unspecified',
+        });
         // Show inline message
         formStatus.textContent = 'Message sent successfully! We\'ll be in touch within 24 hours.';
         formStatus.className = 'form-status success';
@@ -204,6 +223,14 @@ const engagementTypes = [
 </section>
 
 <style>
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   .contact {
     padding: 6rem 2rem;
     background: var(--color-bg-dark);
@@ -303,6 +330,46 @@ const engagementTypes = [
     font-size: 0.85rem;
     color: var(--color-text-muted);
     line-height: 1.5;
+  }
+
+  .book-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 12px;
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .book-card:hover {
+    border-color: var(--color-primary);
+    background: rgba(99, 102, 241, 0.14);
+  }
+
+  .book-card .method-icon {
+    flex-shrink: 0;
+  }
+
+  .book-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+  }
+
+  .book-text span {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .book-arrow {
+    color: var(--color-primary-light);
+    font-size: 1.25rem;
   }
 
   .contact-methods {
