@@ -1,6 +1,6 @@
 ---
 title: "Handling \"Pending\" Transfers Without Losing Money"
-description: "Timeouts, stuck transfers, and 'debited but not credited' complaints are a fact of life for Nigerian fintechs. Here's how to design status handling and reconciliation so they never become losses."
+description: "Timeouts and \"debited but not credited\" complaints are routine for Nigerian fintechs. How to handle pending transfers and reconcile without losing money."
 publishDate: 2026-11-30
 author: "Ogbonna Echefunachukwu"
 category: "payments"
