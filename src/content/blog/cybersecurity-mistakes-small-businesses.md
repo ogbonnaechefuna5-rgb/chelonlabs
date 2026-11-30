@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "cybersecurity"
 tags: ["Cybersecurity", "Security", "Small Business"]
 featured: true
+hidden: true
 ---
 
 Small businesses think they're too small to be targeted. That's exactly what makes them attractive targets.

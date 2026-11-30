@@ -4,7 +4,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Specialized backend engineering for fintech startups and technology companies. Payment systems, financial API integrations, cloud infrastructure, and backend modernization." } = Astro.props;
+const { title, description = "Backend engineering for Nigerian and African fintechs. Payment provider integrations, transaction reliability, cloud infrastructure, and backend modernization." } = Astro.props;
 
 const siteUrl = "https://chelonlabs.com";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -49,7 +49,7 @@ const ogImage = `${siteUrl}/og-image.png`;
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Chelon Labs",
-      "description": "Backend engineering for fintech and technology companies",
+      "description": "Backend engineering for Nigerian and African fintechs",
       "url": "https://chelonlabs.com",
       "logo": "https://chelonlabs.com/Chelon-logo.webp",
       "founder": {
@@ -59,7 +59,7 @@ const ogImage = `${siteUrl}/og-image.png`;
         "url": "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/"
       },
       "serviceType": ["Backend Development", "Fintech Development", "API Integration", "Cloud Infrastructure", "Payment Systems"],
-      "areaServed": ["Worldwide"],
+      "areaServed": [{ "@type": "Country", "name": "Nigeria" }, { "@type": "Place", "name": "Africa" }],
       "sameAs": [
         "https://www.linkedin.com/in/ogbonna-echefunachukwu-76a100231/"
       ],

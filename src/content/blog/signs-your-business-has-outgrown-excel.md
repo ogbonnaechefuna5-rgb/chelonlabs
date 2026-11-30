@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "custom-software"
 tags: ["Custom Software", "Business Operations", "Digital Transformation"]
 featured: true
+hidden: true
 ---
 
 Excel is where most businesses start. It's familiar, flexible, and gets the job done — until it doesn't.

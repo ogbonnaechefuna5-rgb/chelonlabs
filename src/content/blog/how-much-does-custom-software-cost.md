@@ -6,6 +6,7 @@ author: "Chelon Labs"
 category: "custom-software"
 tags: ["Custom Software", "Pricing", "Business Planning"]
 featured: true
+hidden: true
 ---
 
 "How much will this cost?" is usually the first question business owners ask about custom software. It's also the hardest to answer without understanding your specific needs.

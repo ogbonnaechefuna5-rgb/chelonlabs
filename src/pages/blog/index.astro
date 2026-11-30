@@ -2,28 +2,33 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const categories = [
+const allCategories = [
+  { slug: 'payments', name: 'Payments' },
+  { slug: 'api-integrations', name: 'Integrations' },
+  { slug: 'infrastructure', name: 'Infrastructure' },
   { slug: 'custom-software', name: 'Custom Software' },
   { slug: 'ai-automation', name: 'AI & Automation' },
   { slug: 'cybersecurity', name: 'Cybersecurity' },
   { slug: 'mobile-apps', name: 'Mobile Apps' },
-  { slug: 'api-integrations', name: 'API Integrations' },
   { slug: 'website-development', name: 'Website Development' },
 ];
 
-const posts = (await getCollection('blog')).sort(
+const posts = (await getCollection('blog', ({ data }) => !data.hidden)).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
+
+// Only show categories that have visible posts
+const categories = allCategories.filter((c) => posts.some((p) => p.data.category === c.slug));
 ---
 
-<BaseLayout title="Blog | Chelon Labs" description="Insights on backend engineering, fintech development, and building scalable software systems.">
+<BaseLayout title="Fintech Engineering Insights | Chelon Labs" description="Practical notes on payment systems, integrations, and backend infrastructure for Nigerian and African fintechs.">
   <section class="blog-page">
     <div class="container">
       <header class="page-header">
         <span class="section-label">Insights</span>
         <h1 class="page-title">Blog</h1>
         <p class="page-subtitle">
-          Practical insights for business owners on software, automation, and digital transformation
+          Practical notes on payments, integrations, and backend infrastructure for African fintechs
         </p>
       </header>
 
