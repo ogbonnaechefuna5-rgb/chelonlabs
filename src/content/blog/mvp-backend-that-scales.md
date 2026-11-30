@@ -1,6 +1,6 @@
 ---
 title: "How to Build an MVP Backend That Won't Need a Rewrite"
-description: "You don't need microservices or Kubernetes for an MVP. You do need a few foundations that are cheap now and expensive later. Here's what to get right from day one."
+description: "An MVP doesn't need microservices or Kubernetes. It does need a few foundations that are cheap now and costly later. Here's what to get right on day one."
 publishDate: 2026-11-30
 author: "Ogbonna Echefunachukwu"
 category: "custom-software"

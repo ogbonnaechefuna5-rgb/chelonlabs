@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Payment Gateway in Nigeria: A Technical Checklist"
-description: "Fees get all the attention, but reliability, settlement, APIs, and support decide whether a Nigerian payment gateway works for your product. Here's what to check before you integrate."
+description: "Fees get the attention, but reliability, settlement, APIs, and support decide if a Nigerian payment gateway works for you. What to check before you integrate."
 publishDate: 2026-11-30
 author: "Ogbonna Echefunachukwu"
 category: "payments"

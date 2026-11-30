@@ -1,6 +1,6 @@
 ---
 title: "How to Verify Paystack Webhooks in Node.js (The Right Way)"
-description: "A practical guide to receiving Paystack webhooks in Node.js and Express: signature verification, raw bodies, transaction verification, and avoiding double credits."
+description: "How to handle Paystack webhooks in Node.js and Express: signature verification, raw bodies, transaction checks, and avoiding double credits."
 publishDate: 2026-11-30
 author: "Ogbonna Echefunachukwu"
 category: "payments"
